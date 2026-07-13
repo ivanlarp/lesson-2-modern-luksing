@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Заявка</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+        }
+
+        /* Пиксельная голова сиамской кошки в верхнем углу */
+        .pixel-cat {
+            position: fixed;
+            top: 24px;
+            right: 24px;
+            width: 128px;
+            height: 128px;
+            image-rendering: pixelated;
+            image-rendering: -moz-crisp-edges;
+            image-rendering: crisp-edges;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.25));
+            animation: catFloat 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes catFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+
+        .container {
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 420px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            color: #333;
+            font-size: 28px;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .subtitle {
+            color: #666;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        button:active {
+            transform: translateY(0);
+        }
+
+        .status {
+            margin-top: 20px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .status.error {
+            background: #fee;
+            color: #c33;
+            border: 1px solid #fcc;
+            display: block;
+        }
+
+        .status.success {
+            background: #efe;
+            color: #3c3;
+            border: 1px solid #cfc;
+            display: block;
+        }
+
+        @media (max-width: 520px) {
+            .pixel-cat {
+                width: 80px;
+                height: 80px;
+                top: 12px;
+                right: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Пиксельная голова сиамской кошки (SVG) -->
+    <svg class="pixel-cat" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges">
+        <!-- Ряд 0: кончики ушей -->
+        <rect x="2" y="0" width="1" height="1" fill="#3D2817"/>
+        <rect x="3" y="0" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="0" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="0" width="1" height="1" fill="#3D2817"/>
+        <!-- Ряд 1 -->
+        <rect x="1" y="1" width="1" height="1" fill="#3D2817"/>
+        <rect x="2" y="1" width="1" height="1" fill="#3D2817"/>
+        <rect x="3" y="1" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="1" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="1" width="1" height="1" fill="#3D2817"/>
+        <rect x="14" y="1" width="1" height="1" fill="#3D2817"/>
+        <!-- Ряд 2: уши + внутренняя часть -->
+        <rect x="1" y="2" width="1" height="1" fill="#3D2817"/>
+        <rect x="2" y="2" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="2" width="1" height="1" fill="#3D2817"/>
+        <rect x="4" y="2" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="2" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="2" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="2" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="14" y="2" width="1" height="1" fill="#3D2817"/>
+        <!-- Ряд 3 -->
+        <rect x="1" y="3" width="1" height="1" fill="#3D2817"/>
+        <rect x="2" y="3" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="3" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="4" y="3" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="3" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="3" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="13" y="3" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="14" y="3" width="1" height="1" fill="#3D2817"/>
+        <!-- Ряд 4: верх головы -->
+        <rect x="2" y="4" width="1" height="1" fill="#3D2817"/>
+        <rect x="3" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="4" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="5" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="6" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="7" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="8" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="9" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="10" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="11" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="12" y="4" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="13" y="4" width="1" height="1" fill="#3D2817"/>
+        <!-- Ряд 5: лоб -->
+        <rect x="2" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="4" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="5" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="6" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="7" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="8" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="9" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="10" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="11" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="12" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="13" y="5" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 6: маска вокруг глаз -->
+        <rect x="2" y="6" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="4" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="5" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="6" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="6" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="6" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 7: глаза -->
+        <rect x="2" y="7" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="4" y="7" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="5" y="7" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="6" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="7" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="11" y="7" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="12" y="7" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="7" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 8: глаза с бликами -->
+        <rect x="2" y="8" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="4" y="8" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="5" y="8" width="1" height="1" fill="#FFFFFF"/>
+        <rect x="6" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="8" width="1" height="1" fill="#5B9BD5"/>
+        <rect x="11" y="8" width="1" height="1" fill="#FFFFFF"/>
+        <rect x="12" y="8" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="8" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 9: нижняя часть маски -->
+        <rect x="2" y="9" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="3" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="4" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="5" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="6" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="9" width="1" height="1" fill="#3D2817"/>
+        <rect x="13" y="9" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 10: нос -->
+        <rect x="3" y="10" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="4" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="5" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="6" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="10" width="1" height="1" fill="#E8A0A0"/>
+        <rect x="8" y="10" width="1" height="1" fill="#E8A0A0"/>
+        <rect x="9" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="10" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="10" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 11: рот -->
+        <rect x="3" y="11" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="4" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="5" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="6" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="11" y="11" width="1" height="1" fill="#3D2817"/>
+        <rect x="12" y="11" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 12: подбородок -->
+        <rect x="4" y="12" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="5" y="12" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="6" y="12" width="1" height="1" fill="#3D2817"/>
+        <rect x="7" y="12" width="1" height="1" fill="#3D2817"/>
+        <rect x="8" y="12" width="1" height="1" fill="#3D2817"/>
+        <rect x="9" y="12" width="1" height="1" fill="#3D2817"/>
+        <rect x="10" y="12" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="11" y="12" width="1" height="1" fill="#F5E6D3"/>
+        <!-- Ряд 13: шея -->
+        <rect x="5" y="13" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="6" y="13" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="7" y="13" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="8" y="13" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="9" y="13" width="1" height="1" fill="#F5E6D3"/>
+        <rect x="10" y="13" width="1" height="1" fill="#F5E6D3"/>
+    </svg>
+
+    <div class="container">
+        <h1>Оставить заявку</h1>
+        <p class="subtitle">Заполните форму и мы свяжемся с вами</p>
+        
+        <form id="applicationForm">
+            <div class="form-group">
+                <label for="name">Имя</label>
+                <input type="text" id="name" placeholder="Введите ваше имя">
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон</label>
+                <input type="tel" id="phone" placeholder="+7 (999) 123-45-67">
+            </div>
+            
+            <button type="submit">Отправить</button>
+        </form>
+        
+        <div id="status" class="status"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('applicationForm');
+        const nameInput = document.getElementById('name');
+        const phoneInput = document.getElementById('phone');
+        const statusDiv = document.getElementById('status');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = nameInput.value.trim();
+            const phone = phoneInput.value.trim();
+            
+            if (!name || !phone) {
+                showStatus('Заполните все поля', 'error');
+                return;
+            }
+            
+            showStatus('Заявка принята', 'success');
+            form.reset();
+            
+            setTimeout(() => {
+                statusDiv.style.display = 'none';
+            }, 3000);
+        });
+
+        function showStatus(message, type) {
+            statusDiv.textContent = message;
+            statusDiv.className = 'status ' + type;
+        }
+    </script>
+</body>
+</html>
